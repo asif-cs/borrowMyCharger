@@ -16,6 +16,8 @@
     <!-- responsive Style sheet > -->
     <link rel='stylesheet' href='css/mobileView.css'>
     <title><?php echo $this->view->pageTitle; ?> </title>
+    <!-- The map key is kept in an environment variable, not in the code -->
+    <script>const MAPTILER_KEY = <?php echo json_encode(getenv('MAPTILER_KEY') ?: ''); ?>;</script>
 </head>
 <body>
 <!-- Demo notice -->

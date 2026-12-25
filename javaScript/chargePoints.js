@@ -528,7 +528,7 @@ class MapView {
         if (this.map) return;
         this.map = L.map('chargePointsMap');
         this.map.setView(DEFAULT_MAP_COORDINATES, DEFAULT_MAP_ZOOM);
-        L.tileLayer('https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=O2KCgkonIp89HQ9fqoSL',{
+        L.tileLayer(`https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`,{
             attribution: '&copy; <a href="https://maptiler.com/.">MapTiler</a> contributors'
         }).addTo(this.map);
     }

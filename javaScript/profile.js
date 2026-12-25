@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const map = L.map('my-CP-map').setView([userChargePointData.lat, userChargePointData.lng], 13);
 
         // Add the map tile layer (MapTiler)
-        L.tileLayer('https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=O2KCgkonIp89HQ9fqoSL', {
+        L.tileLayer(`https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`, {
             attribution: '&copy; <a href="https://maptiler.com/.">MapTiler</a> contributors'
         }).addTo(map);
 
