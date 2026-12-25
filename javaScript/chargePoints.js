@@ -10,33 +10,50 @@
 // -----------------
 
 class LocationService {
+    static lastLocation = null;  // Most recent real location
+    static warnings = new Set(); // Messages already shown, so none of them repeats
+
+    static warnOnce(message) {
+        if (!this.warnings.has(message)) {
+            this.warnings.add(message);
+            alert(message);
+        }
+    }
+
+    // Used when the browser can't give a location: the last known one, or central Manchester
+    static getFallbackLocation() {
+        if (this.lastLocation) {
+            return this.lastLocation;
+        }
+        this.warnOnce("We couldn't get your location, so we're showing charge points around Manchester instead.");
+        return { latitude: DEFAULT_MAP_COORDINATES[0], longitude: DEFAULT_MAP_COORDINATES[1] };
+    }
+
     static async getLocation() {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                     position => {
                         if (position.coords.accuracy > 1000) {
                             //console.log("Location might not be accurate. Ensure location access is allowed.");
-                            alert("Location might not be accurate. Ensure location access is allowed.");
+                            this.warnOnce("Location might not be accurate. Ensure location access is allowed.");
                         }
                         const userCoords = {
                             latitude: position.coords.latitude,
                             longitude: position.coords.longitude
                         };
+                        this.lastLocation = userCoords;
                         resolve(userCoords);
                     },
                     geoError => {
                         console.error("Error fetching geolocation:", geoError);
-                        alert("Error fetching geolocation. Location service is required for using this service.");
-                        window.location = 'index.php';  // Redirect user
-                        reject(geoError); // Reject the promise on error
-                    }
+                        resolve(this.getFallbackLocation());
+                    },
+                    { timeout: 10000, maximumAge: 10000 } // Allow slow phones 10 seconds, and reuse a recent location
                 );
             } else {
                 console.error("Geolocation API not available.");
-                alert("Geolocation API not available. Location service is required for using this service.");
-                window.location = 'index.php';  // Redirect user
-                reject(new Error("Geolocation API not available.")); // Reject the promise
+                resolve(this.getFallbackLocation());
             }
         });
     }
@@ -290,12 +307,8 @@ class GetChargePoints {
             }
             try {
                 if (!searchQuery) {
-                    if (this.getViewParameterValue() === 'map') {
-                        this.showLoadingIcon(this.iconElement);
-                        await this.fetchData();
-                    } else if (this.getViewParameterValue() === 'list' && viewManager.currentView && typeof viewManager.currentView.render === "function") {
-                        viewManager.currentView.render([]);
-                    }
+                    this.showLoadingIcon(this.iconElement);
+                    await this.fetchData();
                 } else if (searchQuery.length < 3 && this.getViewParameterValue() === 'list' && viewManager.currentView && viewManager.currentView.container) {
                     viewManager.currentView.container.innerHTML = 'Your search term is too short. Please enter 3 or more characters.';
                 } else if (searchQuery.length >= 3) {
@@ -345,7 +358,7 @@ class ListView {
     // Implement infinite scrolling behavior
     infiniteScroll() {
         document.getElementById('chargePointsList').addEventListener('scroll', (e) => {
-            if (e.target.scrollHeight - e.target.scrollTop === e.target.clientHeight && getChargePoints.hasMoreData) {
+            if (e.target.scrollTop > 0 && e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight <= 1 && getChargePoints.hasMoreData) {
                 // Fetch data
                 getChargePoints.debouncedFetch(false);
             }
@@ -354,6 +367,10 @@ class ListView {
 
     // Render the list view based on results
     render(results) {
+        // Nothing more to add when scrolling, so keep the rows already shown
+        if (results.length === 0 && getChargePoints.offset > 0) {
+            return;
+        }
         // If there is no search query and no results
         if (getChargePoints.searchInput.value.trim() === '' && results.length === 0) {
             this.container.innerHTML = '';  // Clear the content or set to some default content
@@ -861,3 +878,8 @@ class ViewManager {
 const contactForm = new ContactForm();
 const getChargePoints = new GetChargePoints();
 const viewManager = new ViewManager();
+
+// Fill the list as soon as the page opens (the map view loads its own data)
+if (getChargePoints.getViewParameterValue() === 'list') {
+    getChargePoints.debouncedFetch();
+}
