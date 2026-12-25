@@ -1,0 +1,381 @@
+/* User View */
+.user-view {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    width: 100%;
+}
+
+/* User Profile */
+.user-profile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--dark);
+    border-radius: 999em;
+    margin: 0 auto 1em;
+    padding: 0.5em;
+    gap: 1em;
+    box-shadow: 5px 5px 5px 5px rgba(134, 134, 134, 0.69);
+    max-width: 500px;
+    min-width: 320px;
+    cursor: pointer;/* to make the text unselectable*/
+    -webkit-user-select: none;  /* Chrome all / Safari all */
+    -moz-user-select: none;     /* Firefox all */
+    -ms-user-select: none;      /* IE 10+ */
+    user-select: none;          /* Likely future */
+}
+.user-name {
+    font-size: 1.5em;
+    color: var(--light);
+    margin: auto;
+}
+.user-profile img {
+    width: 5em;
+    height: 5em;
+    border-radius: 50%;
+    background-image: linear-gradient(to top, #c1dfc4 0%, #deecdd 100%);
+    border: 1px solid var(--light);
+}
+.user-profile:hover {
+    transform: scale(1.1, 1.1);
+    transition: 0.1s ease-out;
+    color: white;
+}
+
+/* Search Box */
+.charge-point-box {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content:flex-start;
+    align-items:center;
+    gap:0.3em;
+    margin: auto;
+}
+.search-box {
+    height: 40px;
+    width: 80%;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+}
+#search {
+    width:100%;
+    max-width:600px;
+    height:40px;
+    border-radius: 1em;
+    font-size:1em;
+    text-align:center;
+}
+
+/* Filter Box */
+.filter-box {
+    width:80%;
+    min-width:300px;
+    height:30px;
+    display: flex;
+    flex-direction: row;
+    align-items:center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+.filter-box select {
+    height: 30px;
+    width: 90px;
+    border: 1px solid #CCC;
+    border-radius: 1em;
+    font-size: 16px;
+    padding: 0 0 0 10px;
+}
+
+.slider-container{
+    width: 100%;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+.distance-slider{
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+.slider-label, .slider-value {
+    background-color: var(--dark);
+    color: var(--light);
+    padding: 2px 4px;
+    border: 1px solid #ccc;
+    height: 25px;
+    text-align: center;
+}
+.slider-label{
+    border-radius: 1em 0 0 1em;
+    width: 80px;
+}
+.slider-value{
+    border-radius: 0 2em 2em 0;
+    font-size: 16px;
+    width: 45px;
+}
+
+.slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 25px;
+    outline: none;
+    opacity: 0.7;
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+    background-color: #fff;
+    padding: 2px 12px;
+    border: 1px solid #ccc;
+}
+
+.slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    background: var(--darkRed);
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.icons {
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    margin: 0.7em 0;
+}
+
+#icons-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+}
+#toggleView{
+    margin-left: 50%;
+    transform: translateX(-50%);
+}
+
+#loadingIcon{
+    display: none;
+}
+
+/* Charge Point Data */
+#chargePointsList {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 0;
+    max-height: 600px;
+    display: none;
+    flex-direction: column;
+    overflow-y: scroll;
+}
+
+/* Charge Point Table */
+#chargePointTable {
+    border-collapse: collapse;
+    width: 80%;
+    margin:auto;
+}
+#chargePointTable td {
+    padding:10px 5px;
+    text-align: left;
+    cursor: pointer;
+}
+#chargePointTable thead th {
+    padding: 1.5em 0.5em;
+    text-align: left;
+    background-color: var(--dark);
+    color: white;
+}
+#chargePointTable tr {
+    background-color: rgba(249, 249, 249, 0.44);
+}
+#chargePointTable tr:hover {
+    background-color: rgba(44, 44, 44, 0.64);
+    color: var(--light);
+}
+.lender-photo-container, .lender-profile-picture {
+    width: 5em;
+    height: 5em;
+    border-radius: 999em;
+}
+.lender-photo-container {
+    background-color: var(--dark);
+    border: 2px solid darkslategrey;
+    font-size: 9px;
+    font-weight: lighter;
+    color: var(--red);
+}
+#chargePointTable .mobile-th {
+    display: none;
+}
+
+/* Contact Form */
+.model {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9;
+}
+.model-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 1em;
+}
+
+.booking-title h2{
+    display: flex;
+    justify-content: center;
+    margin: 0 0 20px 0;
+}
+.booking-info, .booking-query {
+    max-width: 50%;
+    box-sizing: border-box;
+    flex: 1;
+}
+.owner-info p{
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    margin: 5px 0 0 0;
+    max-width: 95%;
+}
+.booking-query {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 50%;
+}
+.booking-query input[type="datetime-local"], .booking-query input[type="time"], .booking-query textarea {
+    font-size: 16px;
+    padding: 10px;
+    max-width: 100%;
+}
+.booking-query input[type="datetime-local"]:focus,
+.booking-query input[type="time"]:focus,
+.booking-query textarea:focus {
+    border: 1px solid var(--darkRed);
+    outline: none;
+}
+
+
+.booking-profile-picture img {
+    margin: auto;
+    width: 100px;
+    height: auto;
+    border-radius: 100%;
+    background-image: linear-gradient(to top, #c1dfc4 0%, #deecdd 100%);
+    border: 2px solid var(--darkRed);
+}
+.mobile-flex {
+    display: flex;
+}
+                        /* Base styles for the buttons */
+#cancel-btn {
+    background-color: var(--red);
+    color: white;
+    transition: background-color 0.3s ease;
+    border: 1px solid grey;
+}
+
+#booking-btn {
+    background-color: var(--green);
+    color: white;
+    transition: background-color 0.3s ease;
+    border: 1px solid grey;
+}
+
+                        /* Hover effects */
+#cancel-btn:hover {
+    background-color: var(--darkRed);
+}
+
+#booking-btn:hover {
+    background-color: var(--darkGreen);
+}
+
+/* Map */
+#MapContainer {
+    width: 100%;
+    max-width: 1400px;
+    height: 700px;
+    box-shadow: 5px 5px 5px 5px rgba(134, 134, 134, 0.7);
+    border-radius: 1em;
+    box-sizing: border-box;
+    padding: .3em;
+    color: var(--dark);
+    margin: auto;
+    z-index: 1;
+}
+#chargePointsMap{
+    height: 100%;
+    width: 100%;
+    border-radius: 1em;
+    position: relative;
+    z-index: 2;
+}
+.leaflet-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Cost and Radius Containers */
+.cost-container, .radius-container{
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 5px;
+    width: 80px;
+    height: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    color: var(--dark);
+    margin-bottom: 5px;
+    z-index: 5;
+}
+.cost-container label, .radius-container label {
+    display: block;
+    font-weight: bold;
+}
+.cost-container select, .radius-container select {
+    width: 100%;
+    border: 1px solid var(--dark);
+    border-radius: 5px;
+    background-color: #fff;
+    color: var(--dark);
+    font-size: 14px;
+    cursor: pointer;
+}
+.cost-container select:focus, .radius-container select:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+#centerImage {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+#directions{
+    color: var(--red);
+    text-transform: uppercase;
+}
+
+
+
+
+

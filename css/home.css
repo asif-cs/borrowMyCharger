@@ -1,0 +1,72 @@
+#captchaImage {
+    display: block;
+    height: 50px;
+    margin-left: 8px;
+    user-select: none;
+}
+.authentication{
+    padding: 1em;
+}
+.form-model {
+    margin: auto;
+    border-radius: 1em;
+    border: 1px solid #ccc;
+    background-color: rgba(255, 255, 255, 0.6);
+    min-width: 360px;
+}
+#loginTitle, #regTitle{
+    margin: auto;
+}
+form.authentication{
+    text-align: center;
+}
+
+form.authentication label {
+    display: block;
+    color: var(--dark);
+}
+
+.hiddenRadioButton {
+    display: none;
+}
+
+
+
+form.authentication input[type="text"],
+form.authentication input[type="password"],
+form.authentication input[type="email"],
+form.authentication input[type="tel"],
+form.authentication #user_type,
+#profilephoto, #cost {
+    padding: 12px 20px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    width: 100%;
+}
+
+form.authentication input[type="submit"] {
+    background-color: var(--green);
+    color: var(--white);
+}
+
+form.authentication input[type="submit"]:hover {
+    background-color: var(--darkGreen);
+}
+
+form.authentication input[type="button"] {
+    background-color: var(--dark);
+    color: var(--white);
+}
+
+.ImageInputField{
+    width: 200px;
+}
+.inputField {
+    width: 100%;
+    gap: 5px;
+}
+
+

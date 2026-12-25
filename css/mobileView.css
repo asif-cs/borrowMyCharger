@@ -1,0 +1,190 @@
+@media screen and (max-width: 840px) {
+    .responsive-profile{
+        flex-direction: column;
+    }
+    #my-CP-map {
+        margin-top: 1em;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 786px) {
+    header{
+        flex-direction: column;
+        gap: 1em;
+        padding: 1em 0 2em;
+    }
+
+    .headerBtn-container{
+        width: 100%;
+    }
+
+    footer p{
+        font-size: 0.7em;
+    }
+
+
+    #chargePointTable thead {
+        display: none;
+    }
+    #chargePointTable .mobile-th{
+        display: block;
+    }
+
+    #chargePointTable {
+        margin: auto;
+        border-collapse: separate;
+        border-spacing: 0 2em;
+        border-radius: 1em;
+        min-width: 300px;
+    }
+
+    .table-row{
+        background-color: darkslategrey;
+        margin-bottom: 2em;
+        display: flex;
+        flex-direction: column;
+        border-radius: 1em;
+        box-shadow: 2px 5px 2px 2px rgba(0, 0, 0, 0.56);
+    }
+
+
+    tr:hover{
+        transition: .2s;
+        transform: scale(1.05, 1.05);
+        background-color: transparent;
+    }
+
+    #chargePoint_data table td {
+        border: none;
+    }
+
+    #chargePointTable .first-dataset {
+        background-color: var(--dark);
+        text-align: center;
+        font-weight: bold;
+        border-radius: 1em 1em 0 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1em 0 0;
+        margin: 0;
+    }
+    #chargePointTable td:nth-child(2) {
+        background-color: var(--dark);
+        color: var(--light);
+        text-align: center;
+        font-weight: bold;
+        padding: 0;
+    }
+    td:nth-child(2){
+        font-size: 1em;
+        justify-content: center;
+        margin: 0;
+    }
+    .form-dual {
+        flex-direction: column; /* Stack the fields vertically on small screens */
+    }
+
+
+    .lender-photo-container{
+        margin-bottom: 1em;
+    }
+
+
+
+    /* registration form*/
+    .login-form, .registration-form {
+        min-width: 0;
+        width: 80%;
+        padding: 1em;
+    }
+
+
+}
+
+@media (max-width: 480px) {
+
+    /* registration form*/
+    .login-form, .registration-form {
+        width: 80%;
+    }
+    .navBtn{
+        font-size: 14px;
+    }
+    .user-profile-icon .user-name{
+        font-size: 1.2em ;
+        text-align: center;
+    }
+}
+
+
+@media (max-width: 620px) {
+    /* profile page */
+    .booking-profile-picture{
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .flex-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .profile-model-content {
+        width: 90%;
+    }
+    .booking-query, .booking-info{
+        max-width: 100%;
+    }
+
+    .owner-info{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+@media (max-width: 380px) {
+    /* Contact form*/
+    .model-content {
+        width: 90%;
+    }
+
+    .mobile-flex {
+        flex-direction: column;
+    }
+    .form-buttons-section {
+        display: flex;
+        flex-direction: column; /* Stack buttons vertically */
+        gap: 10px;
+    }
+
+    .login-form-buttons {
+        width: 100%; /* Full width buttons */
+    }
+}
+@media (max-height: 667px) {
+    /* Contact form*/
+    .model-content {
+        margin: 2% auto;
+        padding: 10px;
+        overflow-x: auto;
+    }
+
+    .booking-title h2{
+        font-size: 22px;
+    }
+    .booking-query label {
+        font-size: 18px;
+    }
+
+    .booking-query input[type="datetime-local"],
+    .booking-query input[type="time"],
+    .booking-query textarea {
+        font-size: 14px;
+        padding: 8px;
+    }
+}

@@ -1,0 +1,95 @@
+<!-- Header -->
+<?php require('templates/header.phtml') ?>
+
+<!-- User not logged in -->
+<?php if (!$this->user->isLoggedIn()) : ?>
+    <div class="form-model" id="user-form">
+        <form class="authentication" method="post">
+            <h1 id="loginTitle">Login</h1> <h1 hidden id="regTitle">Register</h1>
+            <input type="hidden" id="formType" name="action" value="login">
+                <div id="formFields">
+                    <div class="flex-column">
+                        <div class="inputField registerInputField" hidden>
+                            <input type="text" id="firstName" name="firstName" placeholder="First Name">
+                        </div>
+                        <div class="inputField registerInputField" hidden>
+                            <input type="text" id="LastName" name="lastName" placeholder="Last Name">
+                        </div>
+                    </div>
+                    <div class="flex-column">
+                        <div class="inputField">
+                            <input type="email" id="username" name="username" placeholder="Email" required>
+                        </div>
+                        <div class="inputField registerInputField" hidden>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Your phone number">
+                        </div>
+                    </div>
+                    <div class="flex-column">
+                        <div class="inputField">
+                            <input type="password" name="password" placeholder="Password" required>
+                        </div>
+                        <div class="inputField registerInputField" hidden>
+                            <input type="password" name="verify_password" placeholder="Re-enter Password">
+                        </div>
+                    </div>
+                    <div class="flex-column" style="justify-content: space-between;">
+                        <img id="captchaImage" src="captchaImage.php" alt="captcha image">
+                        <div class="ImageInputField registerInputField" hidden>
+                            <label for="profilephoto">Profile Photo</label>
+                            <input type="file" id="profilePhoto" name="profilephoto" accept="image/*">
+                        </div>
+                    </div>
+
+                    <div class="inputField flex-row">
+                        <input type="text" id="captchaInput" name="captcha" placeholder="Enter the Captcha code" required>
+                    </div>
+
+                </div>
+            <div class="form-buttons-section">
+                <input class="form-buttons login-form-buttons" id="loginButton" type="button"onclick="displayLoginForm()" value="Back" hidden>
+                <input class="form-buttons login-form-buttons" id="registerButton" type="button"onclick="displayRegisterForm()" value="Register" >
+                <input class="form-buttons login-form-buttons" type="submit" name="submitBtn" value="SUBMIT">
+            </div>
+        </form>
+    </div>
+    <h4 class="resultMessage"><?php echo $this->view->result; ?></h4>
+<?php endif; ?>
+
+<!-- User is logged in -->
+<?php if ($this->user->isLoggedIn()) : ?>
+    <div class="info-box">
+        <h1>About Borrow My Charger</h1>
+        <p>Welcome to Borrow My Charger, the leading electric car charger rental platform based in the heart of the United Kingdom, London. At Borrow My Charger, we are committed to accelerating the electric vehicle (EV) revolution by providing an innovative solution that empowers both EV owners and enthusiasts.</p>
+        <br>
+        <h2>Our Mission</h2>
+        <p>At Borrow My Charger, our mission is to make electric vehicle charging accessible, convenient, and eco-friendly for everyone. We strive to promote sustainable transportation alternatives that reduce carbon emissions, combat climate change, and pave the way for a greener future.</p>
+        <br>
+        <h2>What We Offer</h2>
+        <p>We take pride in being pioneers in the electric car charger rental industry. Our platform connects electric vehicle owners with individuals and businesses who are eager to contribute to the growth of the EV ecosystem. Whether you are a proud EV owner or someone looking to rent a charger, we've got you covered!</p>
+        <br>
+        <h3>For EV Owners</h3>
+        <p>Are you an electric vehicle owner tired of worrying about charging infrastructure limitations? Our user-friendly platform allows you to <a href="index.php?page=profile">rent out</a> your personal electric car charger to others when it's not in use. This not only helps you earn some extra income but also encourages EV adoption by ensuring more charging stations are readily available.</p>
+        <br>
+        <h3>For Charger Renters</h3>
+        <p>Are you an electric car enthusiast or someone considering making the switch to an eco-friendly vehicle? Our platform offers a diverse range of electric car <a href="index.php?page=chargePoints">chargers</a> available for rent at competitive rates. With easy access to charging stations across the city, you can now enjoy the freedom to explore, commute, and travel confidently in your electric vehicle.</p>
+        <br>
+        <h2>Why Choose Borrow My Charger</h2>
+        <ul>
+            <li>Extensive Network: With a wide network of electric car chargers throughout the UK, we are committed to eliminating range anxiety and making EV charging hassle-free.</li>
+            <li>Seamless Booking: Our user-friendly website allows you to quickly browse, compare, and book electric car chargers that best suit your needs.</li>
+            <li>Eco-Conscious Approach: By utilizing our platform, you actively contribute to reducing your carbon footprint and promoting sustainable transportation.</li>
+            <li>24/7 Customer Support: Our dedicated support team is available round the clock to assist you with any queries or concerns you may have.</li>
+            <li>Secure Transactions: We prioritize the safety of all our users and ensure secure transactions for a worry-free experience.</li>
+        </ul>
+        <br>
+        <h2>Join the EV Movement</h2>
+        <p>Be a part of the electric vehicle revolution with Borrow My Charger. Whether you are a charger owner looking to earn extra income or an EV enthusiast seeking reliable charging infrastructure, we invite you to become a member of our vibrant community. Together, let's drive change and lead the way towards a cleaner, greener future.</p>
+        <p>Ready to embark on the electrifying journey? Start exploring our platform today and experience the convenience of electric car charger rental like never before. Drive electric, drive sustainable, with Borrow My Charger.</p>
+    </div>
+<?php endif; ?>
+
+
+
+
+<script src="javaScript/home.js"></script>
+<?php require('templates/footer.phtml') ?>

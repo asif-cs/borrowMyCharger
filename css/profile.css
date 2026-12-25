@@ -1,0 +1,293 @@
+.responsive-profile{
+    display: flex;
+    flex-direction: row;
+}
+.user-profile-icon {
+    max-width: 500px;
+    min-width: 320px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+    background-color: var(--dark);
+    border-radius: 999em;
+    margin-bottom: 1em;
+    padding: 0.5em;
+    box-shadow: 5px 5px 5px 5px rgba(134, 134, 134, 0.48);
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.user-profile-icon .user-name {
+    font-size: 1.5em;
+    color: var(--light);
+    margin: auto;
+}
+
+.user-profile-icon img {
+    width: 5em;
+    height: 5em;
+    border-radius: 50%;
+    background-image: linear-gradient(to top, #c1dfc4 0%, #deecdd 100%);
+    border: 1px solid var(--light);
+}
+
+.profile-page-box {
+    min-width: 320px;
+    width: 80%;
+    border-radius: 2em;
+    height: auto;
+    padding: 20px;
+    margin: 10px auto;
+    background-color: rgba(249, 249, 249, 0.44);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.info-container ul {
+    margin: 0;
+    padding: 0;
+}
+.info-container{
+    min-width: 50%;
+}
+
+.info-container ul li {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.charge-point-info h2, .personal-info h2 {
+    margin-bottom: 0;
+}
+
+#my-CP-map {
+    box-sizing: border-box;
+    min-width: 300px;
+    width: 50%;
+    min-height: 400px;
+    height: 100%;
+    margin-left: auto;
+    background-color: var(--dark);
+    border-radius: 1em;
+    padding: 0.3em;
+    color: var(--light);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    box-shadow: 5px 5px 5px 5px rgba(134, 134, 134, 0.7);
+    z-index: 1;
+}
+
+.profile-btn-group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+#edit-button, #register-button {
+    background-color: #525252;
+    font-weight: bold;
+    color: white;
+}
+
+#edit-button:hover, #register-button:hover {
+    background-color: black;
+    font-weight: bold;
+}
+.profile-model {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9;
+    overflow-y: auto;
+}
+
+.profile-model-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 1em;
+    z-index: 9;
+}
+
+.flex-row {
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.flex-column {
+    flex: 1;
+    gap: 10px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="datetime-local"],
+input[type="time"] {
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+input[type="datetime-local"]:hover,
+input[type="time"]:hover {
+    border-color: var(--red);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="datetime-local"]:focus,
+input[type="time"]:focus {
+    border-color: var(--darkRed);
+    outline: none;
+}
+
+textarea {
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+textarea:hover {
+    border-color: var(--red);
+}
+
+textarea:focus {
+    border-color: var(--darkRed);
+    outline: none;
+}
+
+/* Enhanced input styles for the edit form */
+#edit-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+#edit-form input[type="email"],
+#edit-form input[type="tel"],
+#edit-form input[type="file"] {
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+#edit-form input[type="email"]:hover,
+#edit-form input[type="tel"]:hover,
+#edit-form input[type="file"]:hover {
+    border-color: var(--red);
+}
+
+#edit-form input[type="email"]:focus,
+#edit-form input[type="tel"]:focus,
+#edit-form input[type="file"]:focus {
+    border-color: var(--darkRed);
+    outline: none;
+}
+
+#edit-form input[type="file"] {
+    padding: 10px;
+    background-color: #f4f4f4;
+    cursor: pointer;
+}
+
+#edit-form input[type="file"]::-webkit-file-upload-button {
+    background-color: #9f9c9c;
+    color: var(--dark);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#edit-form input[type="file"]::-webkit-file-upload-button:hover {
+    background-color: var(--darkGreen);
+    color: #fff;
+}
+
+.form-buttons-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* form-buttons */
+.form-buttons {
+    width: fit-content;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    transition: background-color 0.3s;
+}
+
+/* Edit User Button */
+#editUserButton {
+    background-color: var(--dark);
+    border: 1px solid var(--dark);
+}
+
+#editUserButton:hover {
+    background-color: #fff;
+    color: var(--dark);
+    border: 1px solid var(--dark);
+}
+
+/* Edit Charge Point Button */
+#editCPButton {
+    background-color: var(--dark);
+    border: 1px solid var(--dark);
+}
+
+#editCPButton:hover {
+    background-color: #fff;
+    color: var(--dark);
+    border: 1px solid var(--dark);
+}
+
+/* Cancel Button */
+#edit-close, #reg-close {
+    background-color: var(--red);
+    border: 1px solid var(--darkRed);
+}
+
+#edit-close:hover , #reg-close:hover {
+    background-color: var(--darkRed);
+}
+
+
+.form-buttons[type="submit"] {
+    background-color: var(--green);
+    border: 1px solid var(--darkGreen);
+}
+
+.form-buttons[type="submit"]:hover {
+    background-color: var(--darkGreen);
+}

@@ -1,0 +1,50 @@
+/* Footer */
+footer {
+    background-color: var(--dark);
+    color: var(--light);
+    padding: 1em 0;
+    text-align: center;
+}
+
+.social-media{
+    display: flex;
+    justify-content: center;
+    gap: 2em;
+}
+
+.social-media a {
+    color: var(--light);
+    margin-right: 10px;
+}
+
+.social-media a:hover {
+    color: #c0ad8e;
+}
+
+/* Styling for the cookie consent banner */
+#cookieConsentBanner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 10px 0;
+    background-color: white;
+    text-align: center;
+    color: black;
+    z-index: 10;
+}
+#cookieConsentBanner p{
+    padding: 0 10px;
+}
+
+.cookie-btn {
+    background-color: var(--red);
+    border-radius: 1em;
+    color: white;
+    font-weight: bolder;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+}

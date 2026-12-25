@@ -1,0 +1,100 @@
+
+header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 1.5em 0;
+    background-color: var(--dark);
+}
+
+.logo img {
+    height: 70px;
+    width: auto; /* Keeps the aspect ratio of the image */
+    transition: transform 0.2s ease-in-out; /* Apply transition to transform */
+}
+
+.logo img:hover {
+    transform: scale(1.2); /* Adjust as needed; 1.2 means the image will grow to 120% of its original size */
+}
+
+
+/*----------------------navigation bar----------------------*/
+.headerBtn-container {
+    display: flex;
+    justify-content: space-around;
+    width: 50%;
+    align-items: center;  /* align items vertically */
+}
+
+.navBtn {
+    font-size: 18px;
+    font-weight: bolder;
+    position: relative;
+    padding: 16px 0 5px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.navBtn::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%) scaleX(0);
+    width: 100%;
+    height: 3px;
+    background-color: var(--light);
+    transition: transform 0.3s;
+}
+
+.navBtn:hover::after {
+    transform: translateX(-50%) scaleX(1);
+
+}
+
+.headerBtn {
+    color: var(--light);
+}
+
+.headerBtn:hover {
+    color: var(--red);
+}
+
+.logoutBtn {
+    background-color: transparent;
+    color: var(--red);
+    font-family: 'Poppins', sans-serif;
+}
+
+.logoutBtn::after {
+    background-color: var(--red);
+}
+
+.logoutBtn:hover {
+    font-size: 1.3em;
+    animation: shake 0.5s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+
+
+/*---------x------------navigation bar-----------x----------*/

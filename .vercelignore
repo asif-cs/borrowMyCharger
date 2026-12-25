@@ -1,0 +1,9 @@
+# Not needed on the live site
+.idea
+.DS_Store
+**/.DS_Store
+.env
+.env.*
+
+# Old profile photos and a stray file. The demo data doesn't use them.
+images/users

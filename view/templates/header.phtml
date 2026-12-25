@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Description of your website">
+    <meta name="keywords" content="Ev Chargers, rent car charger, borrow car charger">
+    <link rel='stylesheet' href='css/root.css'>
+    <link rel='stylesheet' href='css/header.css'>
+    <link rel='stylesheet' href='css/footer.css'>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin>
+    <!--<link rel='stylesheet' href='css/darkMode.css'> -->
+    <link rel="stylesheet" href="css/<?php echo $this->view->cssFile; ?>">
+    <link rel="icon" href="<?php echo $this->view->pageIcon; ?>">
+    <!-- responsive Style sheet > -->
+    <link rel='stylesheet' href='css/mobileView.css'>
+    <title><?php echo $this->view->pageTitle; ?> </title>
+</head>
+<body>
+<!-- Demo notice -->
+<div style="background-color: var(--light); color: var(--dark); padding: 10px 20px; text-align: center; font-size: 14px;">
+    <strong>Portfolio demo.</strong> This is a demo version of a university project. It originally ran on a MySQL server and now uses a small built-in database with made-up sample data.
+    New accounts and changes are temporary and may be reset at any time, and photo uploads are turned off. Please don't enter real personal details.
+    <?php if (!isset($_SESSION['logged_in'])): ?>
+        <br>
+        <strong>Demo login:</strong> demo@example.com / DemoCharger1
+        <button type="button" id="useDemoAccount" class="cookie-btn" style="margin-left: 10px;">Use demo account</button>
+        <script>
+            // Fill in the login form, leaving only the captcha for the visitor
+            document.getElementById('useDemoAccount').addEventListener('click', function () {
+                displayLoginForm();
+                document.getElementById('username').value = 'demo@example.com';
+                document.querySelector('input[name="password"]').value = 'DemoCharger1';
+                document.getElementById('captchaInput').focus();
+            });
+        </script>
+    <?php endif; ?>
+</div>
+<header>
+    <a class="logo"  href="index.php?page=home"><img src="images/local/logo.png" alt="Borrow My Charger"></a>
+    <div class="headerBtn-container">
+        <!-- Show these buttons only when user is logged in -->
+        <?php if (isset($_SESSION['logged_in'])): ?>
+            <a class="navBtn headerBtn" href="index.php?page=chargePoints">Borrow</a>
+            <a class="navBtn headerBtn" href="index.php?page=profile">Profile</a>
+            <form method="post" action="index.php">
+                <button type="submit" id="logoutButton" class="navBtn logoutBtn" name="logout" >Logout</button>
+            </form>
+        <?php endif; ?>
+    </div>
+</header>
+
+<!-- Content Section -->
+    <content class="content">

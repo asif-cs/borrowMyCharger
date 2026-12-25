@@ -1,0 +1,209 @@
+<?php require('templates/header.phtml') ?>
+
+
+    <div class="user-profile-icon">
+        <h1 class="user-name" ><?php echo $userData->getuserRealName();?> </h1>
+        <img src="<?php echo $_SESSION["profilephoto"] ?>"alt="avatar">
+    </div>
+
+    <div class="profile-page-box">
+        <div class="responsive-profile">
+            <div class="info-container">
+                <div class="personal-info">
+                    <h2>Personal Information</h2>
+                    <ul>
+                        <li><span class="info-title">Full Name:</span> <span class="info-content"><?php echo $userData->getuserRealName(); ?></span></li>
+                        <li><span class="info-title">User ID:</span> <span class="info-content"><?php echo $userData->getuserID(); ?></span></li>
+                        <li><span class="info-title">Email:</span> <span class="info-content"><?php echo $userData->getuserName(); ?></span></li>
+                        <li><span class="info-title">Phone Number:</span> <span class="info-content"><?php echo $userData->getuserPhonenumber(); ?></span></li>
+                    </ul>
+                </div>
+                <!-- If user is a charge point owner, display charge point information -->
+                <?php if($user->isChargePointOwner($_SESSION['userID'])):
+                    // Fetch charge point data only if the user is a charge point owner
+                    $userChargePoint = $userDataSet->fetchMyChargePoint($userID);
+                    if ($userChargePoint) {
+                        $chargePointData = new ChargePointData($userChargePoint);
+                    }?>
+                    <script>
+                        var userChargePointData = {
+                            lat: <?php echo json_encode($chargePointData->getChargePointLatitude()); ?>,
+                            lng: <?php echo json_encode($chargePointData->getChargePointLongitude()); ?>
+                        };
+                    </script>
+                    <div class="charge-point-info">
+                        <h2>My Charge Point</h2>
+                        <ul>
+                            <li><span class="info-title">Location:</span> <span class="info-content"><?php echo $chargePointData->getChargePointAddress(); ?></span></li>
+                            <li><span class="info-title">Cost:</span> <span class="info-content">£<?php echo $chargePointData->getChargePointCost();?>/hr</span></li>
+                            <li><span class="info-title">Coordinates:</span> <span class="info-content"><?php echo $chargePointData->getChargePointLatitude(); ?>, <?php echo $chargePointData->getChargePointLongitude(); ?></span></li>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+            </div>
+            <!-- If user is a charge point owner, display the map -->
+            <?php if($user->isChargePointOwner($_SESSION['userID'])): ?>
+            <div id="my-CP-map" class="fixed-map">
+                    <p>Map Placeholder</p>
+            </div>
+            <?php endif; ?>
+        </div>
+
+
+        <div class="profile-btn-group">
+            <button class="form-buttons" id="edit-button">Edit</button>
+            <?php if(!$user->isChargePointOwner($_SESSION['userID'])): ?>
+            <button class="form-buttons" id="register-button">Register</button>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <p id="resultMessage"><?php echo $this->view->result; ?></p>
+
+        <!-- Edit Form model -->
+        <div id="edit-model" class="profile-model">
+            <div class="profile-model-content">
+                <form id="edit-form" action="index.php?page=profile" method="post" enctype="multipart/form-data">
+                    <div id="form-fields-section">
+                        <input type="hidden" id="editType" name="action" value="user">
+                        <input type="hidden" name="userID" value="<?php echo $userData->getuserID()?>">
+                        <!-- Personal Information Fields -->
+                        <?php
+                        $fullName = $userData->getuserRealName();
+                        if ($fullName) {
+                            $nameParts = explode(' ', $fullName);
+                            // Check if there's only one "word" in the name
+                            if (count($nameParts) === 1) {
+                                $firstName = $fullName;
+                                $lastName = ''; // Set the last name to an empty string or handle it accordingly
+                            } else { // More than one "word" in the name, handle it as before
+                                $firstName = array_shift($nameParts);
+                                $lastName = implode(' ', $nameParts);
+                            }
+                        } else {
+                            $firstName = "First Name";
+                            $lastName = "Last Name";
+                        }
+                        ?>
+                        <div class="flex-row" style="justify-content: space-between">
+                            <div class="flex-column">
+                                <label for="firstName">First Name:</label>
+                                <input type="text" id="firstName" name="firstName" value="<?php echo $firstName ?>" required>
+                            </div>
+                            <div class="flex-column">
+                                <label for="lastName">Last Name:</label>
+                                <input type="text" id="lastName" name="lastName" value="<?php echo $lastName ?>" required>
+                            </div>
+                        </div>
+                        <label for="username">Email:</label>
+                        <input type="email" id="username" name="username" value="<?php echo $userData->getuserName(); ?>" required>
+
+                        <label for="profilephoto">Profile Photo:</label>
+                        <input type="file" id="profilephoto" name="profilephoto"  accept="image/*"  >
+
+                        <label for="phoneNumber">Phone Number:</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" value="<?php echo $userData->getuserPhonenumber(); ?>" required>
+
+                        <!-- If user is a charge point owner, display fields to edit charge point information -->
+                        <?php if($user->isChargePointOwner($_SESSION['userID'])): ?>
+                            <!-- Charge Point Fields (hidden by default) -->
+                            <div id="chargePointFields">
+                                <div class="flex-row">
+                                    <div class="flex-column">
+                                        <label for="address">Address Line 1</label>
+                                        <input type="text" id="address1" name="address1" value="<?php echo $chargePointData->getAddress1(); ?>" required>
+                                    </div>
+                                    <div class="flex-column">
+                                        <label for="address">City</label>
+                                        <input type="text" id="address2" name="address2" value="<?php echo $chargePointData->getAddress2(); ?>" required>
+                                    </div>
+                                </div>
+                                <div class="flex-row">
+                                    <div class="flex-column">
+                                        <label for="address">Post Code</label>
+                                        <input type="text" id="postcode" name="postcode" value="<?php echo $chargePointData->getPostcode(); ?>" required>
+                                    </div>
+                                    <div class="flex-column">
+                                        <label for="cost">Cost:</label>
+                                        <input type="number" id="cost" name="cost" step="0.01" value="<?php echo $chargePointData->getChargePointCost(); ?>" required>
+                                    </div>
+                                </div>
+                                <div class="flex-row">
+                                    <div class="flex-column">
+                                        <label for="latitude">Latitude:</label>
+                                        <input type="text" id="latitude" name="lat" pattern="^-?([1-8]?[1-9]|[1-9]0)\.{1}\d{1,6}" value="<?php echo $chargePointData->getChargePointLatitude(); ?>" required>
+                                    </div>
+                                    <div class="flex-column">
+                                        <label for="longitude">Longitude:</label>
+                                        <input type="text" id="longitude" name="lng" pattern="^-?([1-9]?[0-9]{1,2}|1[0-7][0-9]|180)\.{1}\d{1,6}" value="<?php echo $chargePointData->getChargePointLongitude(); ?>" required>
+                                    </div>
+
+                                </div>
+                            </div>
+                        <?php endif; ?>
+
+                    </div>
+                    <div class="form-buttons-section">
+                        <?php if($user->isChargePointOwner($_SESSION['userID'])): ?>
+                        <input class="form-buttons " id="editUserButton" type="button" onclick="editUser()" value="Back" hidden>
+                        <input class="form-buttons" id="editCPButton" type="button" onclick="editChargePoint()" value="Edit Point">
+                        <?php endif; ?>
+                        <input class="form-buttons" id="edit-close" type="button" value="Cancel">
+                        <input class="form-buttons" type="submit" name="submitBtn" value="SUBMIT">
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Registration Form model -->
+        <div id="register-model" class="profile-model">
+            <div class="profile-model-content">
+                <form id="CP-reg-form" action="index.php?page=profile" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="action" value="registerPoint">
+
+                    <!-- Registration form fields -->
+                    <div id="charge_point_fields">
+                        <div class="flex-row">
+                            <div class="flex-column">
+                                <label for="address1">Address Line 1</label>
+                                <input type="text" id="address1" name="address1" required>
+                            </div>
+                            <div class="flex-column">
+                                <label for="address2">City</label>
+                                <input type="text" id="address2" name="address2" required>
+                            </div>
+                        </div>
+                        <div class="flex-row">
+                            <div class="flex-column">
+                                <label for="postcode">Post Code</label>
+                                <input type="text" id="postcode" name="postcode" required>
+                            </div>
+                            <div class="flex-column">
+                                <label for="cost">Cost</label>
+                                <input type="number" id="cost" name="cost" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="flex-row">
+                            <div class="flex-column">
+                                <label for="latitude">Latitude</label>
+                                <input type="text" id="lat" name="lat" pattern="^-?([1-8]?[1-9]|[1-9]0)\.{1}\d{1,6}" title="Enter a valid latitude (up to 6 decimal places)" required>
+                            </div>
+                            <div class="flex-column">
+                                <label for="longitude">Longitude</label>
+                                <input type="text" id="lng" name="lng" pattern="^-?([1-9]?[0-9]{1,2}|1[0-7][0-9]|180)\.{1}\d{1,6}" title="Enter a valid longitude (up to 6 decimal places)" required>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-buttons-section">
+                        <input class="form-buttons" id="reg-close" type="button" value="Cancel">
+                        <input class="form-buttons" id="register-submit-buttons" type="submit" name="registerChargePoint" value="Submit">
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM=" crossorigin></script>
+    <script src="javaScript/profile.js"></script>
+
+<?php require('templates/footer.phtml') ?>
