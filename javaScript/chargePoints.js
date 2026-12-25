@@ -260,6 +260,10 @@ class GetChargePoints {
                 viewManager.currentView.drawRadiusCircle(radiusInMeters);
             }
         });
+        // Show the chosen maximum cost while the slider is being dragged
+        this.costSlider.addEventListener('input', () => {
+            this.costValue.value = (this.costSlider.value === "0") ? "None" : Number(this.costSlider.value).toFixed(2);
+        });
         const filters = [
             { element: this.orderElement, handler: this.debouncedFetch.bind(this) },
             { element: this.radiusValue, handler: this.debouncedFetch.bind(this) },
