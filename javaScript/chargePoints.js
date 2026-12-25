@@ -226,7 +226,7 @@ class GetChargePoints {
             if (response.ok) {
                 const results = await response.json();
                 this.results = this.results.concat(results.data);
-                this.hasMoreData = results.hasMore;
+                this.hasMoreData = results.hasMore && results.data.length === this.limit; // A short page is the last one
                 this.handleView(results.data, params.view);
             } else {
                 throw new Error("Network response was not ok");
@@ -290,6 +290,8 @@ class GetChargePoints {
     async debouncedFetch(isNewSearch = true) {
         this.iconElement = document.getElementById('loadingIcon');
         if (this.isLoading) {
+            // Don't lose a new search or filter change made while more rows are loading
+            if (isNewSearch) setTimeout(() => this.debouncedFetch(), 100);
             return;
         }
         clearTimeout(this.debounceTimer);
@@ -326,7 +328,7 @@ class GetChargePoints {
                 this.isLoading = false;
                 this.restoreOriginalIcon(this.iconElement);
             }
-        }, 500);
+        }, isNewSearch ? 500 : 0); // Only wait for typing and filters, not for scrolling
     }
     // Show loading icon
     showLoadingIcon(iconElement) {
@@ -362,8 +364,9 @@ class ListView {
     // Implement infinite scrolling behavior
     infiniteScroll() {
         document.getElementById('chargePointsList').addEventListener('scroll', (e) => {
-            if (e.target.scrollTop > 0 && e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight <= 1 && getChargePoints.hasMoreData) {
-                // Fetch data
+            if (e.target.scrollTop > 0 && e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight <= 600 && getChargePoints.hasMoreData) {
+                // Fetch the next rows before the user reaches the end
+                this.showStatus('Loading more...');
                 getChargePoints.debouncedFetch(false);
             }
         });
@@ -373,6 +376,7 @@ class ListView {
     render(results) {
         // Nothing more to add when scrolling, so keep the rows already shown
         if (results.length === 0 && getChargePoints.offset > 0) {
+            this.updateStatus();
             return;
         }
         // If there is no search query and no results
@@ -411,6 +415,19 @@ class ListView {
         `;
             this.container.innerHTML = html;
         }
+        this.updateStatus();
+    }
+
+    // Tell the user how many charge points are shown and whether there are more
+    updateStatus() {
+        const count = this.container.querySelectorAll('.table-row').length;
+        const label = `${count} charge point${count === 1 ? '' : 's'}`;
+        this.showStatus(getChargePoints.hasMoreData ? `Showing ${label} - scroll for more &darr;` : `${label} found`);
+    }
+
+    showStatus(message) {
+        this.container.querySelector('#listStatus')?.remove();
+        this.container.insertAdjacentHTML('beforeend', `<p id="listStatus">${message}</p>`);
     }
 
     // Generate HTML for a single result row

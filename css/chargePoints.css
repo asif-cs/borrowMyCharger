@@ -177,6 +177,17 @@
     overflow-y: scroll;
 }
 
+/* Stays at the bottom of the list, so users can see there is more to load */
+#listStatus {
+    position: sticky;
+    bottom: 0;
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+    background-color: var(--dark);
+    color: var(--light);
+}
+
 /* Charge Point Table */
 #chargePointTable {
     border-collapse: collapse;
